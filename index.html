@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Park Landing Page</title>
+
+<style>
+.banner-img{
+width:100%;
+height:300px;
+object-fit: cover;
+display:block;
+}
+h1{
+    background-color: brown;
+    font-size: 40px;
+    font-weight: bold;
+    margin:20px 0;
+    margin-top:0;
+    padding:10px 15px;
+}
+body{
+    margin:0;
+    padding:0;
+ text-align:center;
+ background-image:linear-gradient(lightgreen,lightblue,pink ) ;
+}
+.slide-container{
+width:90%;
+position:relative;
+height:300px;
+margin:auto;
+border-radius: 10px;
+overflow:hidden;
+}
+#main-img{
+    width:100%;
+    height:300px;
+    object-fit: cover;
+}
+.btn{
+    position:absolute;
+    top:45%;
+    color:white;
+    background-color: lightblue;
+    border:none;
+    padding:12px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 5px;
+}
+.prev{
+    left:10px;
+}
+.next{
+    right:10px;
+}
+.thumb-container{
+    display:flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+.thumb-container img{
+    width:150px;
+    height:100px;
+    cursor: pointer;
+    object-fit: cover;
+    border-radius: 5px;
+    transition:0.3s;
+}
+.thumb-container img:hover{
+    transform:scale(1.1);
+}
+.btn-next{
+    cursor: pointer;
+    font-size: 24px;
+    margin:25px;
+    padding:10px 30px;
+    border-radius:6px;
+    border:none;
+}
+</style>
+</head>
+<body>
+<div class="banner">
+<img alt="image" src="https://t4.ftcdn.net/jpg/02/99/21/07/360_F_299210721_qrzQXPJBgD6SQ5e7PGjn0tjclhcmDsrt.jpg" class="banner-img">
+</div>
+<h1>Park</h1>
+<div class="slide-container">
+<img alt="image" src="https://media.istockphoto.com/id/841278554/photo/beautiful-morning-light-in-public-park-with-green-grass-field.jpg?s=612x612&w=0&k=20&c=rXOM3Uq9kPbpM5IWnCAnffHOP8KKpVKCJDMuNBlTNls=" id="main-img">
+<button class="btn prev" onclick="plusSlide(-1)"><</button>
+<button class="btn next" onclick="plusSlide(+1)">></button>
+</div>
+
+<div class="thumb-container" id="thumb"></div>
+<button class="btn-next" onclick="plusSlide(+1)">Next</button>
+<script>
+let images = [
+    "https://cdn.pixabay.com/photo/2015/05/01/15/09/central-park-748629_640.jpg", "https://www.brisbane.qld.gov.au/content/dam/brisbanecitycouncil/corpwebsite/parks-and-recreation/images/mobray-park-fairylights_8-2048x2048.jpeg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqUaxuRzjXEy_Ml3LF0qh_uijO96FoJjr3bQ&s", "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/fe/8a/ce/thanneerchal-park.jpg?w=1200&h=-1&s=1", "https://www.portphillip.vic.gov.au/media/24cnjznb/albert-park.jpg?width=692&height=344&v=1dcc74545c743b0" ,"https://images.squarespace-cdn.com/content/v1/56b15eb140261dd5dfcc7da0/1734429274874-O1I2BYM0FMMEAXTFGXHQ/Copyright+Mamma+Knows+East+-+Officer+District+Park+Playground%2C+Officer-18.jpg"
+];
+let slideIndex = 0;
+
+document.getElementById("main-img").src = images[0];
+
+let thumb = document.getElementById("thumb");
+
+for(let i = 0; i < images.length; i++){
+let pic = document.createElement("img");
+pic.src = images[i];
+
+pic.onclick = function(){
+    slideIndex = i;
+    showSlide();
+}
+thumb.appendChild(pic);
+}
+
+function showSlide(){
+    document.getElementById("main-img").src = images[slideIndex];
+}
+
+function plusSlide(n){
+    slideIndex = slideIndex + n;
+
+    if(slideIndex >= images.length){
+slideIndex = 0;
+    }
+
+if(slideIndex<0){
+    slideIndex = images.length-1;
+}
+
+showSlide();
+}
+</script>
+</body>
+</html>
